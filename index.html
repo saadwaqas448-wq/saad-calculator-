@@ -9,15 +9,20 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
 <style>
-:root{--green:#14532d;--green2:#15803d;--bg:#f3f6f4;--ink:#17231b;--muted:#647067;--line:#dce5de;--white:#fff}
+:root{--green:#14532d;--green2:#15803d;--gold:#d9a866;--bg:#f3f6f4;--ink:#17231b;--muted:#647067;--line:#dce5de;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu","Noto Sans Arabic",sans-serif}
-header{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:22px 17px 25px;border-radius:0 0 22px 22px}
+header{background:linear-gradient(135deg,#0f3f22,#166534);color:#fff;padding:22px 17px 25px;border-radius:0 0 22px 22px;box-shadow:0 4px 16px #14532d26}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#e3f3e7;font-size:13px}
+.install-btn{background:#d9a866;color:#0f3f22;border:0;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;display:none}
+.install-btn.show{display:inline-flex;align-items:center;gap:5px}
 main{max-width:680px;margin:auto;padding:14px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:13px}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:13px;box-shadow:0 2px 8px #00000008}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 h2{font-size:17px;margin:0}
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{background:#edf6ef;color:#14532d;border:1px solid #cce0d1;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .entry{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:#fcfdfc}
 .entrytop{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-weight:700}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -30,8 +35,9 @@ input:focus{border-color:var(--green2);box-shadow:0 0 0 2px #15803d20}
 button{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:700;cursor:pointer}
 .primary{background:var(--green);color:#fff}.soft{background:#e8f2eb;color:var(--green)}.danger{background:#fff0f0;color:#b42318;padding:7px 10px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.totalbox{background:#14532d;color:white;border-radius:15px;padding:16px;margin-top:13px;text-align:center}
-.totalbox .big{font-size:34px;font-weight:800;direction:ltr}.totalbox small{color:#d9eee0}
+.actions3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.totalbox{background:linear-gradient(135deg,#0f3f22,#14532d);color:white;border-radius:15px;padding:16px;margin-top:13px;text-align:center}
+.totalbox .big{font-size:28px;font-weight:800;direction:ltr}.totalbox small{color:#d9eee0}
 .note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 2px}
 .saveditem{border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .saveditem:first-of-type{border-top:0}
@@ -47,8 +53,13 @@ button{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:
 </head>
 <body>
 <header>
-  <h1>Saad Calculator</h1>
-  <p>Wood Footwara Calculator · آسان، تیز اور آف لائن</p>
+  <div class="headrow">
+    <div>
+      <h1>Saad Calculator</h1>
+      <p>Wood Footwara Calculator · v1.5 · کروم انسٹال، کی بورڈ Next اور PDF</p>
+    </div>
+    <button type="button" class="install-btn" id="installBtn">⬇ ایپ انسٹال کریں</button>
+  </div>
 </header>
 <main>
   <section class="panel">
@@ -57,10 +68,19 @@ button{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:
       <button class="soft" id="addBtn">＋ نئی لائن</button>
     </div>
     <div class="meta-grid">
-      <div><label for="customer">مالک کا نام</label><input id="customer" class="rtl-input" type="text" placeholder="نام لکھیں"></div>
-      <div><label for="khasra">خسرہ نمبر</label><input id="khasra" type="text" placeholder="خسرہ نمبر"></div>
-      <div><label for="labor">لیبر کا نام</label><input id="labor" class="rtl-input" type="text" placeholder="لیبر کا نام"></div>
+      <div><label for="customer">مالک کا نام</label><input id="customer" class="rtl-input" type="text" placeholder="نام لکھیں" enterkeyhint="next"></div>
+      <div><label for="khasra">خسرہ نمبر</label><input id="khasra" type="text" placeholder="خسرہ نمبر" enterkeyhint="next"></div>
+      <div><label for="labor">لیبر کا نام</label><input id="labor" class="rtl-input" type="text" placeholder="لیبر کا نام" enterkeyhint="next"></div>
       <div><label for="workdate">تاریخ</label><input id="workdate" type="date"></div>
+    </div>
+    <div class="meta-grid" style="margin-bottom:8px">
+      <div><label for="rate">ریٹ (فی مکعب فٹ)</label><input id="rate" inputmode="decimal" type="number" min="0" step="any" placeholder="0" enterkeyhint="next"></div>
+      <div style="display:flex;align-items:flex-end"><button class="soft" id="clearDraftBtn" style="width:100%">ڈرافٹ صاف کریں</button></div>
+    </div>
+    <div class="chips" id="quickChips">
+      <button type="button" class="chip" data-dims="8.10.8">8.10.8</button>
+      <button type="button" class="chip" data-dims="10.8.6">10.8.6</button>
+      <button type="button" class="chip" data-dims="12.6.4">12.6.4</button>
     </div>
     <div id="entries"></div>
     <div class="actions">
@@ -69,18 +89,25 @@ button{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:
     </div>
     <button class="soft" id="calcOpen" style="width:100%;margin-top:9px">🧮 عام کیلکولیٹر</button>
     <div class="totalbox">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center">
         <div><small>کل لکڑیاں</small><div class="big" id="pieceCount">0</div><small>عدد</small></div>
-        <div style="border-right:1px solid #ffffff55;padding-right:8px"><small>مجموعی فٹوارہ</small><div class="big" id="grandTotal">0.00</div><small>مکعب فٹ</small></div>
+        <div style="border-right:1px solid #ffffff55;padding-right:6px"><small>مجموعی فٹوارہ</small><div class="big" id="grandTotal">0.00</div><small>مکعب فٹ</small></div>
+        <div style="border-right:1px solid #ffffff55;padding-right:6px"><small>کل رقم</small><div class="big" id="billTotal">0</div><small>روپے</small></div>
       </div>
     </div>
-    <div class="actions"><button class="primary" id="pdfBtn">PDF محفوظ کریں</button><button class="soft" id="shareBtn">PDF شیئر کریں</button></div>
-    <p class="note">پیمائش ایک ہی خانے میں لکھیں: 8.10.8 یعنی 8 × 10 × 8۔ نقطے ضرب (×) کی علامت ہیں۔ لمبائی فٹ، چوڑائی اور موٹائی انچ میں ہوں گی۔ تعداد الگ درج کریں۔ نئی لائن نیچے آئے گی، مگر لکڑی کا نمبر اپنی اصل ترتیب کے مطابق برقرار رہے گا۔ فٹوارہ خودکار نکلے گا۔</p>
+    <div class="actions"><button class="primary" id="pdfBtn">PDF محفوظ کریں</button><button class="soft" id="shareBtn">WhatsApp / شیئر</button></div>
+    <div class="actions3">
+      <button class="soft" id="copyBtn">خلاصہ کاپی کریں</button>
+      <button class="soft" id="exportBtn">بیک اپ (Export)</button>
+      <button class="soft" id="importBtn">بحال کریں (Import)</button>
+    </div>
+    <input id="importFile" type="file" accept="application/json,.json" style="display:none">
+    <p class="note">آسانی کے لیے کی بورڈ کا <b>Next</b> بٹن دبائیں: پہلے سائز، پھر تعداد، اور دوبارہ Next دبانے پر اگلی لکڑی خود کھل جائے گی۔ ڈرافٹ خودکار محفوظ ہوتا ہے۔</p>
   </section>
 
   <section class="panel">
     <div class="panelhead"><h2>حساب محفوظ کریں</h2><button class="primary" id="saveBtn">محفوظ کریں</button></div>
-    <p class="note" style="margin-top:0">محفوظ حساب اسی موبائل اور اسی براؤزر میں رہے گا۔</p>
+    <div style="margin-bottom:10px"><input id="searchSaved" class="rtl-input" type="search" placeholder="نام یا خسرہ نمبر سے تلاش کریں..."></div>
     <div id="savedList"></div>
   </section>
 </main>
@@ -88,19 +115,63 @@ button{border:0;border-radius:11px;padding:11px 13px;font-size:14px;font-weight:
 <div id="calcShow"><div id="calcExp">0</div><div id="calcRes"></div></div><div id="calcKeys"></div></div>
 <script>
 const $=id=>document.getElementById(id);
+const DRAFT_KEY='woodFootwaraDraftV3';
+const REC_KEY='woodFootwaraRecords';
 let rows=[{no:1,l:'',w:'',t:'',q:'1'}];
+let deferredPrompt=null;
 const fmt=n=>Number(n||0).toFixed(2);
+const fmtMoney=n=>Math.round(Number(n||0)).toLocaleString('en-US');
 function dateToday(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 $('workdate').value=dateToday();
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function syncInstallUi(){
+ const btn=$('installBtn');
+ if(!btn)return;
+ if(!isStandalone()&&deferredPrompt)btn.classList.add('show');
+ else btn.classList.remove('show');
+}
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ syncInstallUi();
+});
+window.addEventListener('appinstalled',()=>{
+ deferredPrompt=null;
+ syncInstallUi();
+});
+$('installBtn').onclick=async()=>{
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice.catch(()=>{});
+ deferredPrompt=null;
+ syncInstallUi();
+};
 function rowTotal(r){return (Number(r.l)>0&&Number(r.w)>0&&Number(r.t)>0&&Number(r.q)>0)?Number(r.l)*Number(r.w)*Number(r.t)*Number(r.q)/144:0}
+function saveDraft(){
+ try{
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({
+   customer:$('customer').value,khasra:$('khasra').value,labor:$('labor').value,
+   date:$('workdate').value,rate:$('rate').value,rows
+  }));
+ }catch(e){}
+}
+function loadDraft(){
+ try{
+  const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+  if(!d)return;
+  $('customer').value=d.customer||'';$('khasra').value=d.khasra||'';$('labor').value=d.labor||'';
+  $('workdate').value=d.date||dateToday();$('rate').value=d.rate||'';
+  if(Array.isArray(d.rows)&&d.rows.length)rows=d.rows;
+ }catch(e){}
+}
 function render(){
  $('entries').innerHTML='';
  rows.forEach((r,i)=>{
   const el=document.createElement('div');el.className='entry';
   el.innerHTML=`<div class="entrytop"><span>لکڑی نمبر ${r.no ?? (i+1)}</span><button class="danger" data-del="${i}" ${rows.length===1?'disabled':''}>حذف</button></div>
   <div class="fields">
-   <div style="grid-column:1/-1"><label>تین پیمائشیں ایک ساتھ لکھیں (لمبائی.چوڑائی.موٹائی)</label><input inputmode="decimal" type="text" autocomplete="off" placeholder="" data-i="${i}" data-k="dims" value="${[r.l,r.w,r.t].every(x=>x!=='' )?[r.l,r.w,r.t].join('.'):(r.dims||'')}"></div>
-   <div style="grid-column:1/-1"><label>تعداد (لکڑیاں)</label><input inputmode="numeric" type="number" min="1" step="1" placeholder="1" data-i="${i}" data-k="q" value="${r.q}"></div>
+   <div style="grid-column:1/-1"><label>سائز (لمبائی.چوڑائی.موٹائی)</label><input inputmode="decimal" type="text" autocomplete="off" enterkeyhint="next" placeholder="" data-i="${i}" data-k="dims" value="${[r.l,r.w,r.t].every(x=>x!=='' )?[r.l,r.w,r.t].join('.'):(r.dims||'')}"></div>
+   <div style="grid-column:1/-1"><label>تعداد (لکڑیاں)</label><input inputmode="numeric" type="number" min="1" step="1" enterkeyhint="next" placeholder="1" data-i="${i}" data-k="q" value="${r.q}"></div>
   </div><div class="result"><span>اس لائن کا کل فٹوارہ</span><strong>${fmt(rowTotal(r))}</strong></div>`;
   $('entries').appendChild(el);
  });
@@ -109,9 +180,20 @@ function render(){
 function updateSummary(){
  const pieces=rows.reduce((s,r)=>s+(rowTotal(r)>0?Math.max(0,Math.floor(Number(r.q)||0)):0),0);
  const total=rows.reduce((s,r)=>s+rowTotal(r),0);
+ const rate=Number($('rate').value)||0;
  $('pieceCount').textContent=pieces;
  $('grandTotal').textContent=fmt(total);
+ $('billTotal').textContent=fmtMoney(total*rate);
+ saveDraft();
 }
+$('quickChips').addEventListener('click',e=>{
+ const dims=e.target.dataset.dims;if(!dims)return;
+ const last=rows[rows.length-1];
+ const parts=dims.split('.');
+ last.dims=dims;[last.l,last.w,last.t]=parts;
+ render();
+});
+['customer','khasra','labor','workdate','rate'].forEach(id=>$(id).addEventListener('input',updateSummary));
 $('entries').addEventListener('input',e=>{
  const t=e.target;if(t.dataset.i===undefined)return;
  const r=rows[Number(t.dataset.i)];
@@ -125,21 +207,35 @@ $('entries').addEventListener('input',e=>{
  const entry=t.closest('.entry');entry.querySelector('.result strong').textContent=fmt(rowTotal(r));
  updateSummary();
 });
+$('entries').addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ const t=e.target;if(t.dataset.i===undefined)return;
+ e.preventDefault();
+ const idx=Number(t.dataset.i);
+ const entry=t.closest('.entry');
+ if(t.dataset.k==='dims'){
+  const qInput=entry&&entry.querySelector('input[data-k="q"]');
+  if(qInput){qInput.focus();qInput.select&&qInput.select();}
+  return;
+ }
+ if(t.dataset.k==='q'){
+  if(idx<rows.length-1){
+   const nextEntry=$('entries').children[idx+1];
+   const nextDims=nextEntry&&nextEntry.querySelector('input[data-k="dims"]');
+   if(nextDims){
+    nextDims.focus({preventScroll:true});
+    const y=Math.max(0,nextEntry.getBoundingClientRect().top+window.scrollY-12);
+    window.scrollTo({top:y,behavior:'smooth'});
+   }
+  } else {
+   addRow();
+  }
+ }
+});
 $('entries').addEventListener('click',e=>{
  const i=e.target.dataset.del;if(i===undefined)return;
  rows.splice(Number(i),1);if(!rows.length)rows=[{no:1,l:'',w:'',t:'',q:'1'}];render();
 });
-function liftAboveKeyboard(){
- const vv=window.visualViewport;let timer;
- const move=()=>{
-  if(vv)vv.removeEventListener('resize',wait);
-  const bottom=vv?vv.offsetTop+vv.height:window.innerHeight;
-  window.scrollBy({top:$('addBtn2').getBoundingClientRect().bottom-bottom+28,behavior:'smooth'});
- };
- const wait=()=>{clearTimeout(timer);timer=setTimeout(move,120)};
- if(vv)vv.addEventListener('resize',wait);
- timer=setTimeout(move,400);
-}
 function addRow(){
  const nextNo=rows.reduce((m,r,i)=>Math.max(m,Number(r.no)||i+1),0)+1;
  rows.push({no:nextNo,l:'',w:'',t:'',q:'1'});
@@ -147,46 +243,164 @@ function addRow(){
  const newEntry=$('entries').lastElementChild;
  if(newEntry){
   const first=newEntry.querySelector('input[data-k="dims"]');
-  if(first){first.focus({preventScroll:true});liftAboveKeyboard()}
+  if(first)first.focus({preventScroll:true});
+  setTimeout(()=>{
+   const y=Math.max(0,newEntry.getBoundingClientRect().top+window.scrollY-12);
+   window.scrollTo({top:y,behavior:'smooth'});
+  },120);
  }
 }
 $('addBtn').onclick=addRow;$('addBtn2').onclick=addRow;
-$('resetBtn').onclick=()=>{if(confirm('موجودہ حساب صاف کرکے نیا حساب شروع کریں؟')){rows=[{no:1,l:'',w:'',t:'',q:'1'}];$('customer').value='';$('khasra').value='';$('labor').value='';$('workdate').value=dateToday();render()}};
-function getRecord(){return {id:Date.now(),customer:$('customer').value.trim(),khasra:$('khasra').value.trim(),labor:$('labor').value.trim(),date:$('workdate').value,rows:JSON.parse(JSON.stringify(rows)),pieces:rows.reduce((s,r)=>s+(rowTotal(r)>0?Math.floor(Number(r.q)||0):0),0),total:rows.reduce((s,r)=>s+rowTotal(r),0)}}
-function loadSaved(){let a=JSON.parse(localStorage.getItem('woodFootwaraRecords')||'[]');$('savedList').innerHTML='';if(!a.length){$('savedList').innerHTML='<p class="note">ابھی کوئی حساب محفوظ نہیں۔</p>';return}
-a.slice().reverse().forEach(rec=>{const d=document.createElement('div');d.className='saveditem';const info=document.createElement('div');const extra=[rec.khasra?'خسرہ: '+rec.khasra:'',rec.labor?'لیبر: '+rec.labor:''].filter(Boolean).join(' · ');info.innerHTML=`<b>${escapeHtml(rec.customer||'بغیر نام')}</b><br><small>${escapeHtml(rec.date||'')} ${extra?'· '+escapeHtml(extra):''} · ${rec.pieces} لکڑیاں · ${fmt(rec.total)} فٹ</small>`;const controls=document.createElement('div');const open=document.createElement('button');open.className='soft';open.textContent='کھولیں';open.onclick=()=>{rows=JSON.parse(JSON.stringify(rec.rows)).map((r,i)=>({...r,no:r.no??(i+1)}));$('customer').value=rec.customer||'';$('khasra').value=rec.khasra||'';$('labor').value=rec.labor||'';$('workdate').value=rec.date||dateToday();render();window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{if(confirm('یہ محفوظ حساب حذف کریں؟')){let x=JSON.parse(localStorage.getItem('woodFootwaraRecords')||'[]').filter(v=>v.id!==rec.id);localStorage.setItem('woodFootwaraRecords',JSON.stringify(x));loadSaved()}};controls.append(open,del);d.append(info,controls);$('savedList').append(d)})}
+function resetAll(){
+ rows=[{no:1,l:'',w:'',t:'',q:'1'}];
+ $('customer').value='';$('khasra').value='';$('labor').value='';$('rate').value='';
+ $('workdate').value=dateToday();
+ localStorage.removeItem(DRAFT_KEY);
+ render();
+}
+$('resetBtn').onclick=()=>{if(confirm('موجودہ حساب صاف کرکے نیا حساب شروع کریں؟'))resetAll()};
+$('clearDraftBtn').onclick=()=>{localStorage.removeItem(DRAFT_KEY);alert('ڈرافٹ صاف ہوگیا۔')};
+function getRecord(){
+ const total=rows.reduce((s,r)=>s+rowTotal(r),0);
+ const rate=Number($('rate').value)||0;
+ return {
+  id:Date.now(),customer:$('customer').value.trim(),khasra:$('khasra').value.trim(),
+  labor:$('labor').value.trim(),date:$('workdate').value,rate,amount:total*rate,
+  rows:JSON.parse(JSON.stringify(rows)),
+  pieces:rows.reduce((s,r)=>s+(rowTotal(r)>0?Math.floor(Number(r.q)||0):0),0),total
+ };
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('saveBtn').onclick=()=>{if(!rows.some(r=>rowTotal(r)>0)){alert('پہلے کم از کم ایک لکڑی کی مکمل پیمائش درج کریں۔');return}let a=JSON.parse(localStorage.getItem('woodFootwaraRecords')||'[]');a.push(getRecord());localStorage.setItem('woodFootwaraRecords',JSON.stringify(a));loadSaved();alert('حساب محفوظ ہوگیا۔')};
+function loadSaved(){
+ const q=($('searchSaved').value||'').trim().toLowerCase();
+ let a=JSON.parse(localStorage.getItem(REC_KEY)||'[]');
+ if(q)a=a.filter(r=>(r.customer||'').toLowerCase().includes(q)||(r.khasra||'').toLowerCase().includes(q)||(r.labor||'').toLowerCase().includes(q));
+ $('savedList').innerHTML='';
+ if(!a.length){$('savedList').innerHTML='<p class="note">کوئی محفوظ حساب نہیں ملا۔</p>';return}
+ a.slice().reverse().forEach(rec=>{
+  const d=document.createElement('div');d.className='saveditem';
+  const info=document.createElement('div');
+  const extra=[rec.khasra?'خسرہ: '+rec.khasra:'',rec.labor?'لیبر: '+rec.labor:'',rec.amount?'رقم: '+fmtMoney(rec.amount):''].filter(Boolean).join(' · ');
+  info.innerHTML=`<b>${escapeHtml(rec.customer||'بغیر نام')}</b><br><small>${escapeHtml(rec.date||'')} ${extra?'· '+escapeHtml(extra):''} · ${rec.pieces} لکڑیاں · ${fmt(rec.total)} فٹ</small>`;
+  const controls=document.createElement('div');
+  const open=document.createElement('button');open.className='soft';open.textContent='کھولیں';
+  open.onclick=()=>{
+   rows=JSON.parse(JSON.stringify(rec.rows)).map((r,i)=>({...r,no:r.no??(i+1)}));
+   $('customer').value=rec.customer||'';$('khasra').value=rec.khasra||'';$('labor').value=rec.labor||'';
+   $('rate').value=rec.rate||'';$('workdate').value=rec.date||dateToday();
+   render();window.scrollTo({top:0,behavior:'smooth'});
+  };
+  const del=document.createElement('button');del.className='danger';del.textContent='حذف';
+  del.onclick=()=>{if(confirm('یہ محفوظ حساب حذف کریں؟')){let x=JSON.parse(localStorage.getItem(REC_KEY)||'[]').filter(v=>v.id!==rec.id);localStorage.setItem(REC_KEY,JSON.stringify(x));loadSaved()}};
+  controls.append(open,del);d.append(info,controls);$('savedList').append(d);
+ });
+}
+$('searchSaved').addEventListener('input',loadSaved);
+$('saveBtn').onclick=()=>{
+ if(!rows.some(r=>rowTotal(r)>0)){alert('پہلے کم از کم ایک لکڑی کی مکمل پیمائش درج کریں۔');return}
+ let a=JSON.parse(localStorage.getItem(REC_KEY)||'[]');a.push(getRecord());
+ localStorage.setItem(REC_KEY,JSON.stringify(a));loadSaved();alert('حساب محفوظ ہوگیا۔');
+};
+$('exportBtn').onclick=()=>{
+ const data=localStorage.getItem(REC_KEY)||'[]';
+ const blob=new Blob([data],{type:'application/json'});
+ const name='saad-backup-'+(dateToday())+'.json';
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!Array.isArray(imported))throw new Error('bad');
+   const current=JSON.parse(localStorage.getItem(REC_KEY)||'[]');
+   const map=new Map();
+   [...current,...imported].forEach(r=>map.set(r.id||Math.random(),r));
+   localStorage.setItem(REC_KEY,JSON.stringify([...map.values()]));
+   loadSaved();alert('بیک اپ بحال ہوگیا۔');
+  }catch(err){alert('غلط بیک اپ فائل۔')}
+ };
+ reader.readAsText(f);
+};
+function mergeSame(list){
+ const map=new Map();
+ list.forEach(r=>{
+  const l=Number(r.l),w=Number(r.w),t=Number(r.t),key=l+'.'+w+'.'+t,q=Number(r.q);
+  if(map.has(key))map.get(key).q+=q;
+  else map.set(key,{no:map.size+1,l,w,t,q});
+ });
+ return [...map.values()];
+}
+function buildSummaryText(merged,name,khasra,labor,date,rate){
+ const lines=merged.map(r=>r.no+'. '+r.l+'.'+r.w+'.'+r.t+' = '+r.q+' پیس ('+fmt(rowTotal(r))+')');
+ const pieces=merged.reduce((s,r)=>s+Math.floor(Number(r.q)),0);
+ const total=merged.reduce((s,r)=>s+rowTotal(r),0);
+ const amount=total*(Number(rate)||0);
+ return 'لکڑی فٹوارہ رپورٹ\nمالک: '+(name||'-')+'\nخسرہ نمبر: '+(khasra||'-')+'\nلیبر: '+(labor||'-')+'\nتاریخ: '+(date||'-')+'\n\n'+lines.join('\n')+'\n\nکل پیس: '+pieces+'\nکل فٹوارہ: '+fmt(total)+(rate?' \nریٹ: '+rate+'\nکل رقم: '+fmtMoney(amount):'');
+}
+function cleanFileName(name,khasra,date){
+ const safe=(s)=>String(s||'report').replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g,'-').replace(/^-+|-+$/g,'')||'report';
+ return [safe(name),safe(khasra),safe(date||dateToday())].join('-');
+}
 const NAS='"Noto Nastaliq Urdu"';
 const fontReady=()=>Promise.all(['400','700'].map(w=>document.fonts.load(w+' 40px '+NAS,'لکڑی'))).then(a=>a.every(f=>f.length)).catch(()=>false);
 let nasOk=false;
 window.addEventListener('load',()=>fontReady().then(v=>nasOk=v));
-function reportPages(list,name,khasra,labor,date){
+function reportPages(list,name,khasra,labor,date,rate){
  const W=1240,H=1754,PER=13,pages=[],n=Math.ceil(list.length/PER);
  const pieces=list.reduce((s,r)=>s+Math.floor(Number(r.q)),0),total=list.reduce((s,r)=>s+rowTotal(r),0);
+ const amount=total*(Number(rate)||0);
  for(let p=0;p<n;p++){
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const box=(a,b,w,h,f,rad=0)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,rad);x.fill()};
   const text=(s,a,b,size,color='#17231b',align='center',max)=>{const ur=/[\u0600-\u06FF]/.test(s);x.font='700 '+size+'px '+(ur?NAS+',':'')+'system-ui,sans-serif';x.fillStyle=color;x.textAlign=align;x.textBaseline='middle';x.direction=ur?'rtl':'ltr';x.fillText(s,a,b,max)};
-  box(0,0,W,H,'#fff');
-  x.strokeStyle='#14532d';x.lineWidth=6;x.strokeRect(24,24,W-48,H-48);x.strokeStyle='#d9a866';x.lineWidth=2;x.strokeRect(36,36,W-72,H-72);
-  box(55,55,1130,190,'#14532d',24);
-  text('لکڑی فٹوارہ رپورٹ',W/2,125,60,'#fff');text('SAAD CALCULATOR',W/2,208,30,'#e9c58f');
-  const card=(a,y,w,label,val)=>{box(a,y,w,105,'#f1f7f2',16);text(label,a+w-24,y+30,26,'#647067','right');text(val,a+w-24,y+76,34,'#14532d','right',w-48)};
-  card(630,265,555,'مالک کا نام',name||'__________');
-  card(55,265,555,'خسرہ نمبر',khasra||'__________');
-  card(630,385,555,'لیبر کا نام',labor||'__________');
-  card(55,385,555,'تاریخ',date?date.split('-').reverse().join('-'):'__________');
-  const cols=[['نمبر شمار',200],['سائز',440],['تعداد',190],['کل فٹوارہ',300]];
-  const line=(vals,y,h,bg,color,size)=>{box(55,y,1130,h,bg);let r=1185;vals.forEach((v,i)=>{const w=cols[i][1];text(String(v),r-w/2,y+h/2,size,color,'center',w-20);r-=w;x.strokeStyle='#b9ccbd';x.lineWidth=2;x.strokeRect(r,y,w,h)})};
-  line(cols.map(k=>k[0]),515,84,'#166534','#fff',36);
-  list.slice(p*PER,(p+1)*PER).forEach((r,i)=>line([r.no,[r.l,r.w,r.t].join('.'),r.q,fmt(rowTotal(r))],599+i*70,70,i%2?'#edf6ef':'#fff','#17231b',40));
+  box(0,0,W,H,'#f7faf8');
+  x.strokeStyle='#14532d';x.lineWidth=6;x.strokeRect(22,22,W-44,H-44);
+  x.strokeStyle='#d9a866';x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
+  const grad=x.createLinearGradient(55,55,1185,235);
+  grad.addColorStop(0,'#0f3f22');grad.addColorStop(1,'#166534');
+  box(55,52,1130,188,grad,22);
+  text('لکڑی فٹوارہ رپورٹ',W/2,118,58,'#ffffff');
+  text('SAAD CALCULATOR · PROFESSIONAL TIMBER REPORT',W/2,196,24,'#e9c58f');
+  const card=(a,y,w,label,val)=>{
+   box(a,y,w,102,'#ffffff',14);
+   x.strokeStyle='#d4e2d8';x.lineWidth=2;x.beginPath();x.roundRect(a,y,w,102,14);x.stroke();
+   box(a+w-10,y+16,6,70,'#d9a866',3);
+   text(label,a+w-26,y+30,24,'#647067','right');
+   text(val,a+w-26,y+72,33,'#14532d','right',w-48);
+  };
+  card(630,262,555,'مالک کا نام',name||'__________');
+  card(55,262,555,'خسرہ نمبر',khasra||'__________');
+  card(630,378,555,'لیبر کا نام',labor||'__________');
+  card(55,378,555,'تاریخ',date?date.split('-').reverse().join('-'):'__________');
+  const cols=[['نمبر شمار',190],['سائز',450],['تعداد',190],['کل فٹوارہ',300]];
+  const line=(vals,y,h,bg,color,size)=>{
+   box(55,y,1130,h,bg);
+   let r=1185;
+   vals.forEach((v,i)=>{
+    const w=cols[i][1];
+    text(String(v),r-w/2,y+h/2,size,color,'center',w-20);
+    r-=w;
+    x.strokeStyle='#cfe0d3';x.lineWidth=1.5;x.strokeRect(r,y,w,h);
+   });
+  };
+  line(cols.map(k=>k[0]),506,82,'#14532d','#ffffff',34);
+  list.slice(p*PER,(p+1)*PER).forEach((r,i)=>line([r.no,[r.l,r.w,r.t].join('.'),r.q,fmt(rowTotal(r))],588+i*69,69,i%2?'#eef6f0':'#ffffff','#17231b',38));
   if(p===n-1){
-   const sum=(a,label,val,bg,color)=>{box(a,1535,555,140,bg,20);text(label,a+525,1605,40,color,'right');text(val,a+35,1605,56,color,'left',260)};
-   sum(630,'کل پیس',String(pieces),'#d9a866','#17231b');sum(55,'کل فٹوارہ',fmt(total),'#14532d','#fff');
+   box(630,1510,555,148,'#d9a866',18);
+   text('کل پیس / فٹوارہ',1155,1554,30,'#17231b','right');
+   text(pieces+' پیس  ·  '+fmt(total)+' مکعب فٹ',662,1614,38,'#0f3f22','left',490);
+   box(55,1510,555,148,'#14532d',18);
+   text('کل رقم (ریٹ: '+(rate||'0')+')',580,1554,30,'#e9c58f','right');
+   text(fmtMoney(amount)+' روپے',87,1614,44,'#ffffff','left',490);
   }
-  text((p+1)+' / '+n,W/2,1697,24,'#647067');
-  pages.push(c.toDataURL('image/jpeg',0.94));
+  x.strokeStyle='#dce5de';x.lineWidth=1.5;x.beginPath();x.moveTo(55,1678);x.lineTo(1185,1678);x.stroke();
+  text('Saad Calculator',1180,1704,22,'#647067','right');
+  text('صفحہ '+(p+1)+' از '+n,W/2,1704,22,'#647067','center');
+  text('آف لائن رپورٹ',60,1704,22,'#647067','left');
+  pages.push(c.toDataURL('image/jpeg',0.95));
  }
  return pages;
 }
@@ -209,60 +423,48 @@ function buildPdf(images){
  add('trailer\n<</Size '+count+'/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF');
  return new Blob(parts,{type:'application/pdf'});
 }
-function mergeSame(list){
- const map=new Map();
- list.forEach(r=>{
-  const l=Number(r.l),w=Number(r.w),t=Number(r.t),key=l+'.'+w+'.'+t,q=Number(r.q);
-  if(map.has(key))map.get(key).q+=q;
-  else map.set(key,{no:map.size+1,l,w,t,q});
- });
- return [...map.values()];
-}
 function makePdf(share){
  const list=rows.filter(r=>rowTotal(r)>0).sort((a,b)=>a.no-b.no);
  if(!list.length){alert('پہلے کم از کم ایک لکڑی کی مکمل پیمائش درج کریں۔');return}
- if(!nasOk&&!confirm('نستعلیق فونٹ ابھی لوڈ نہیں ہوا (ایک بار انٹرنیٹ آن کریں)۔ سادہ فونٹ سے PDF بنائیں؟'))return;
- const name=$('customer').value.trim(),khasra=$('khasra').value.trim(),labor=$('labor').value.trim(),date=$('workdate').value;
+ const name=$('customer').value.trim(),khasra=$('khasra').value.trim(),labor=$('labor').value.trim(),date=$('workdate').value,rate=$('rate').value.trim();
  const merged=mergeSame(list);
+ const fname=cleanFileName(name,khasra,date);
  if(share&&window.AndroidBridge&&window.AndroidBridge.shareText){
-  const lines=merged.map(r=>r.no+'. '+r.l+'.'+r.w+'.'+r.t+' = '+r.q+' پیس ('+fmt(rowTotal(r))+')');
-  const pieces=merged.reduce((s,r)=>s+Math.floor(Number(r.q)),0);
-  const total=merged.reduce((s,r)=>s+rowTotal(r),0);
-  const msg='لکڑی فٹوارہ رپورٹ\nمالک: '+(name||'-')+'\nخسرہ نمبر: '+(khasra||'-')+'\nلیبر: '+(labor||'-')+'\nتاریخ: '+(date||'-')+'\n\n'+lines.join('\n')+'\n\nکل پیس: '+pieces+'\nکل فٹوارہ: '+fmt(total);
-  window.AndroidBridge.shareText(msg);
+  window.AndroidBridge.shareText(buildSummaryText(merged,name,khasra,labor,date,rate));
   return;
  }
  if(!share&&window.AndroidBridge&&window.AndroidBridge.saveAsPdf){
-  window.AndroidBridge.saveAsPdf('footwara-'+(date||'report'));
+  window.AndroidBridge.saveAsPdf(fname);
   return;
  }
- const blob=buildPdf(reportPages(merged,name,khasra,labor,date));
- const file=new File([blob],'footwara-'+(date||'report')+'.pdf',{type:'application/pdf'});
+ const blob=buildPdf(reportPages(merged,name,khasra,labor,date,rate));
+ const file=new File([blob],fname+'.pdf',{type:'application/pdf'});
  if(share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{});return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
 $('pdfBtn').onclick=()=>makePdf(false);$('shareBtn').onclick=()=>makePdf(true);
+$('copyBtn').onclick=()=>{
+ const list=rows.filter(r=>rowTotal(r)>0).sort((a,b)=>a.no-b.no);
+ if(!list.length){alert('پہلے کم از کم ایک لکڑی کی مکمل پیمائش درج کریں۔');return}
+ const txt=buildSummaryText(mergeSame(list),$('customer').value.trim(),$('khasra').value.trim(),$('labor').value.trim(),$('workdate').value,$('rate').value.trim());
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>alert('خلاصہ کاپی ہوگیا۔')).catch(()=>{});
+};
 function calcValue(e){
  const t=e.match(/\d*\.?\d+%?|\d+\.%?|[+\-×÷]/g)||[];
  let sum=0,term=null,sign=1,i=0;
  const num=()=>{let s=1;while(t[i]==='-'){s=-s;i++}const v=t[i++];return v===undefined?null:{v:s*parseFloat(v),p:v.endsWith('%')}};
- let a=num();if(!a)return null;term=a.p?a.v/100:a.v;let pct=false;
+ let a=num();if(!a)return null;term=a.p?a.v/100:a.v;
  while(i<t.length){
   const op=t[i++],b=num();if(!b)break;
-  if(op==='×'||op==='÷'){const v=b.p?b.v/100:b.v;term=op==='×'?term*v:term/v;pct=false}
+  if(op==='×'||op==='÷'){const v=b.p?b.v/100:b.v;term=op==='×'?term*v:term/v}
   else{sum+=sign*term;sign=op==='+'?1:-1;term=b.p?sum*b.v/100:b.v}
  }
  const r=sum+sign*term;return Number.isFinite(r)?Number(r.toPrecision(12)):null;
 }
 let exp='';
-function calcDraw(){
- $('calcExp').textContent=exp||'0';
- const v=calcValue(exp);
- $('calcRes').textContent=/[+\-×÷%]/.test(exp)?(v===null?'':'= '+v):'';
-}
+function calcDraw(){$('calcExp').textContent=exp||'0';const v=calcValue(exp);$('calcRes').textContent=/[+\-×÷%]/.test(exp)?(v===null?'':'= '+v):''}
 function calcPress(k){
- if(k==='C')exp='';
- else if(k==='⌫')exp=exp.slice(0,-1);
+ if(k==='C')exp='';else if(k==='⌫')exp=exp.slice(0,-1);
  else if(k==='='){const v=calcValue(exp);if(v!==null)exp=String(v)}
  else if('+-×÷'.includes(k)){if(exp||k==='-')exp=exp.replace(/[+\-×÷]$/,'')+k}
  else if(k==='%'){if(/[\d.]$/.test(exp))exp+=k}
@@ -271,13 +473,12 @@ function calcPress(k){
  calcDraw();
 }
 ['C','⌫','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','00','0','.','='].forEach(k=>{
- const b=document.createElement('button');b.textContent=k;
- b.className='÷×-+='.includes(k)?'op':['C','⌫','%'].includes(k)?'fn':'';
+ const b=document.createElement('button');b.textContent=k;b.className='÷×-+='.includes(k)?'op':['C','⌫','%'].includes(k)?'fn':'';
  b.onclick=()=>calcPress(k);$('calcKeys').append(b);
 });
 $('calcOpen').onclick=()=>{document.activeElement.blur();$('calc').classList.add('open')};
 $('calcClose').onclick=()=>$('calc').classList.remove('open');
-render();loadSaved();
+loadDraft();render();loadSaved();syncInstallUi();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
